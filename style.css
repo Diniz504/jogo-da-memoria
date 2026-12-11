@@ -1,0 +1,1890 @@
+/* =========================================
+   RESET / CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Arial Black", Arial, sans-serif;
+
+  min-height: 100vh;
+
+  color: white;
+
+  text-align: center;
+  text-transform: uppercase;
+
+  background-image: url("imagens/fundo.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  user-select: none;
+  -webkit-user-select: none;
+
+  overflow-x: hidden;
+}
+
+img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.escondido {
+  display: none !important;
+}
+
+
+/* =========================================
+   MENU PRINCIPAL
+========================================= */
+
+#menu {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px;
+}
+
+
+/* CAIXA PRINCIPAL */
+
+.menu-container {
+  position: relative;
+
+  width: min(1000px, 94vw);
+
+  padding: 48px 55px 40px;
+
+  border-radius: 28px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 25, 17, 0.94),
+      rgba(8, 15, 9, 0.91)
+    );
+
+  border: 2px solid rgba(110, 170, 70, 0.8);
+
+  box-shadow:
+    0 0 0 5px rgba(19, 45, 14, 0.55),
+    0 25px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  backdrop-filter: blur(10px);
+}
+
+
+/* LINHA DE LUZ SUPERIOR */
+
+.menu-container::before {
+  content: "";
+
+  position: absolute;
+
+  top: -2px;
+  left: 12%;
+  right: 12%;
+
+  height: 3px;
+
+  border-radius: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #8fce55,
+      transparent
+    );
+
+  box-shadow:
+    0 0 18px rgba(140, 210, 80, 0.7);
+}
+
+
+/* =========================================
+   TOPO DO MENU
+========================================= */
+
+.menu-topo {
+  margin-bottom: 35px;
+}
+
+
+.menu-tag {
+  display: inline-block;
+
+  padding: 7px 16px;
+
+  margin-bottom: 15px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(90, 140, 55, 0.15);
+
+  border:
+    1px solid rgba(130, 190, 85, 0.4);
+
+  color: #ffffff;
+
+  font-size: 3.7rem;
+
+  letter-spacing: 3px;
+}
+
+
+.menu-topo h1 {
+  margin: 0;
+
+  font-size:
+    clamp(2.8rem, 5vw, 4.6rem);
+
+  line-height: 1.9;
+
+  letter-spacing: 3px;
+
+  color: white;
+
+  text-shadow:
+    0 5px 0 rgba(0, 0, 0, 0.35),
+    0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+
+.menu-topo h1 span {
+  color: #87c94c;
+}
+
+
+.menu-topo p {
+  margin: 18px 0 0;
+
+  color: #b9c7b2;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 2.0rem;
+
+  text-transform: none;
+}
+
+
+/* =========================================
+   DIFICULDADES
+========================================= */
+
+#dificuldades {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 18px;
+
+  width: 100%;
+}
+
+
+/* CARD */
+
+.card-dificuldade {
+  position: relative;
+
+  overflow: hidden;
+
+  min-height: 215px;
+
+  padding: 25px 20px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 18px;
+
+  border:
+    2px solid rgba(104, 160, 66, 0.45);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(55, 84, 43, 0.75),
+      rgba(20, 35, 18, 0.85)
+    );
+
+  color: white;
+
+  cursor: pointer;
+
+  outline: none;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+
+/* BRILHO INTERNO */
+
+.card-dificuldade::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(145, 210, 90, 0.14),
+      transparent 55%
+    );
+
+  pointer-events: none;
+}
+
+
+/* HOVER */
+
+.card-dificuldade:hover {
+  transform:
+    translateY(-8px);
+
+  border-color:
+    #92d454;
+
+  box-shadow:
+    0 12px 25px rgba(0, 0, 0, 0.45),
+    0 0 25px rgba(110, 180, 65, 0.2);
+}
+
+
+/* SELECIONADO */
+
+.card-dificuldade.selecionado {
+  transform:
+    translateY(-8px)
+    scale(1.02);
+
+  border-color:
+    #a2e45f;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(77, 125, 47, 0.95),
+      rgba(30, 65, 25, 0.95)
+    );
+
+  box-shadow:
+    0 0 0 3px rgba(150, 220, 90, 0.12),
+    0 15px 30px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(120, 200, 70, 0.25);
+}
+
+
+/* ÍCONE */
+
+.dificuldade-icone {
+  position: relative;
+
+  z-index: 2;
+
+  font-size: 2.5rem;
+
+  margin-bottom: 8px;
+}
+
+
+/* NOME */
+
+.dificuldade-nome {
+  position: relative;
+
+  z-index: 2;
+
+  font-size: 1.35rem;
+
+  letter-spacing: 1px;
+}
+
+
+/* ESTRELAS */
+
+.dificuldade-estrelas {
+  position: relative;
+
+  z-index: 2;
+
+  margin-top: 7px;
+
+  color: #ffd65a;
+
+  letter-spacing: 4px;
+
+  font-size: 1.15rem;
+}
+
+
+/* CARTAS */
+
+.dificuldade-info {
+  position: relative;
+
+  z-index: 2;
+
+  margin-top: 15px;
+
+  font-size: 0.85rem;
+
+  color: #d5e3ce;
+}
+
+
+/* PARES */
+
+.dificuldade-pares {
+  position: relative;
+
+  z-index: 2;
+
+  margin-top: 4px;
+
+  font-size: 0.68rem;
+
+  color: #8cab7c;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================
+   RODAPÉ DO MENU
+========================================= */
+
+.menu-rodape {
+  margin-top: 28px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 25px;
+
+  padding-top: 25px;
+
+  border-top:
+    1px solid rgba(130, 170, 110, 0.16);
+}
+
+
+/* =========================================
+   RECORDE
+========================================= */
+
+#area-recorde {
+  flex: 1;
+
+  margin: 0;
+
+  padding: 0;
+
+  text-align: left;
+}
+
+
+#area-recorde > span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #eacb55;
+
+  font-size: 0.65rem;
+
+  letter-spacing: 1.5px;
+}
+
+
+#recorde-menu {
+  display: block;
+
+  color: #d4dfcd;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 0.9rem;
+
+  text-transform: none;
+}
+
+
+/* =========================================
+   BOTÃO JOGAR
+========================================= */
+
+#btn-jogar {
+  min-width: 190px;
+
+  padding: 15px 25px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 25px;
+
+  border-radius: 12px;
+
+  border:
+    1px solid #8fc857;
+
+  background:
+    linear-gradient(
+      135deg,
+      #5b9a37,
+      #326523
+    );
+
+  color: white;
+
+  font-size: 1.05rem;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 0 #183e13,
+    0 10px 25px rgba(0, 0, 0, 0.35);
+
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+
+#btn-jogar:not(:disabled):hover {
+  transform:
+    translateY(-3px);
+
+  filter:
+    brightness(1.12);
+}
+
+
+#btn-jogar:not(:disabled):active {
+  transform:
+    translateY(2px);
+
+  box-shadow:
+    0 2px 0 #183e13;
+}
+
+
+#btn-jogar:disabled {
+  opacity: 0.35;
+
+  cursor: not-allowed;
+
+  filter:
+    grayscale(0.7);
+}
+
+
+.seta-jogar {
+  font-family: Arial, sans-serif;
+
+  font-size: 1.8rem;
+
+  line-height: 0;
+}
+
+
+/* =========================================
+   TELA DO JOGO
+========================================= */
+
+#tela-jogo {
+  width: 100%;
+
+  min-height: 100vh;
+
+  padding:
+    20px 30px 35px;
+}
+
+
+/* =========================================
+   TOPO DO JOGO
+========================================= */
+
+#topo-jogo {
+  width: 100%;
+
+  max-width: 1250px;
+
+  margin: 0 auto;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+
+/* =========================================
+   BOTÃO VOLTAR
+========================================= */
+
+#btn-voltar-menu {
+  padding:
+    12px 20px;
+
+  border-radius:
+    10px;
+
+  border:
+    2px solid #4a7c2f;
+
+  background:
+    rgba(15, 20, 15, 0.85);
+
+  color:
+    white;
+
+  cursor:
+    pointer;
+
+  transition:
+    0.2s;
+}
+
+
+#btn-voltar-menu:hover {
+  background:
+    #385e27;
+
+  transform:
+    translateX(-3px);
+}
+
+
+/* =========================================
+   INFORMAÇÕES
+========================================= */
+
+#informacoes-jogo {
+  display: flex;
+
+  gap: 12px;
+}
+
+
+.info-jogo {
+  min-width: 135px;
+
+  padding:
+    8px 15px;
+
+  border-radius:
+    12px;
+
+  border:
+    2px solid #4a7c2f;
+
+  background:
+    rgba(0, 0, 0, 0.65);
+
+  box-shadow:
+    0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+
+.info-jogo span {
+  display:
+    block;
+
+  color:
+    #a9c896;
+
+  font-size:
+    0.65rem;
+}
+
+
+.info-jogo strong {
+  display:
+    block;
+
+  margin-top:
+    2px;
+
+  font-size:
+    1.45rem;
+}
+
+
+/* =========================================
+   TABULEIRO
+========================================= */
+
+#tabuleiro {
+  display: grid;
+
+  gap: 12px;
+
+  justify-content: center;
+
+  width: fit-content;
+
+  max-width: 100%;
+
+  margin:
+    90px auto 0;
+}
+
+
+/* =========================================
+   CARTAS
+========================================= */
+
+.carta {
+  width: 100%;
+
+  aspect-ratio: 1 / 1;
+
+  position: relative;
+
+  perspective: 1000px;
+
+  cursor: pointer;
+
+  border-radius: 13px;
+
+  transition:
+    transform 0.2s ease;
+}
+
+
+.carta:hover:not(.encontrada) {
+  transform:
+    translateY(-3px);
+}
+
+
+/* PARTE INTERNA */
+
+.carta-interna {
+  position: relative;
+
+  width: 100%;
+
+  height: 100%;
+
+  transform-style:
+    preserve-3d;
+
+  transition:
+    transform 0.5s ease;
+}
+
+
+/* CARTA VIRADA */
+
+.carta.virada
+.carta-interna,
+
+.carta.preview
+.carta-interna {
+  transform:
+    rotateY(180deg);
+}
+
+
+/* =========================================
+   FACES DA CARTA
+========================================= */
+
+.carta-face {
+  position:
+    absolute;
+
+  inset:
+    0;
+
+  overflow:
+    hidden;
+
+  border-radius:
+    13px;
+
+  border:
+    3px solid #4a7c2f;
+
+  backface-visibility:
+    hidden;
+
+  -webkit-backface-visibility:
+    hidden;
+
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.55),
+    inset 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+
+/* VERSO */
+
+.carta-verso {
+  background-image:
+    url("imagens/verso.png");
+
+  background-size:
+    cover;
+
+  background-position:
+    center;
+}
+
+
+/* FRENTE */
+
+.carta-frente {
+  transform:
+    rotateY(180deg);
+
+  background:
+    #132712;
+}
+
+
+/* =========================================
+   FUNDO DA FOTO
+========================================= */
+
+.fundo-desfocado {
+  position:
+    absolute;
+
+  inset:
+    0;
+
+  background-size:
+    cover;
+
+  background-position:
+    center;
+
+  filter:
+    blur(15px)
+    brightness(0.55);
+
+  transform:
+    scale(1.15);
+}
+
+
+/* FOTO DO ANIMAL */
+
+.carta-frente img {
+  position:
+    relative;
+
+  z-index:
+    2;
+
+  display:
+    block;
+
+  width:
+    100%;
+
+  height:
+    100%;
+
+  padding:
+    5px;
+
+  object-fit:
+    contain;
+}
+
+
+/* =========================================
+   CARTA ENCONTRADA
+========================================= */
+
+.carta.encontrada {
+  cursor:
+    default;
+}
+
+
+.carta.encontrada
+.carta-face {
+  border-color:
+    #8fe04e;
+
+  box-shadow:
+    0 0 16px rgba(120, 230, 70, 0.9),
+    0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =========================================
+   ANIMAÇÃO DE ACERTO
+========================================= */
+
+.carta.acerto {
+  animation:
+    animacao-acerto
+    0.55s ease;
+}
+
+
+@keyframes animacao-acerto {
+
+  0% {
+    transform:
+      scale(1);
+  }
+
+  40% {
+    transform:
+      scale(1.12);
+  }
+
+  70% {
+    transform:
+      scale(0.96);
+  }
+
+  100% {
+    transform:
+      scale(1);
+  }
+
+}
+
+
+/* =========================================
+   ANIMAÇÃO DE ERRO
+========================================= */
+
+.carta.erro {
+  animation:
+    animacao-erro
+    0.45s ease;
+}
+
+
+.carta.erro
+.carta-face {
+  border-color:
+    #c85757;
+}
+
+
+@keyframes animacao-erro {
+
+  0% {
+    transform:
+      translateX(0);
+  }
+
+  20% {
+    transform:
+      translateX(-8px);
+  }
+
+  40% {
+    transform:
+      translateX(8px);
+  }
+
+  60% {
+    transform:
+      translateX(-6px);
+  }
+
+  80% {
+    transform:
+      translateX(6px);
+  }
+
+  100% {
+    transform:
+      translateX(0);
+  }
+
+}
+
+
+/* =========================================
+   PREVIEW / MEMORIZE
+========================================= */
+
+#mensagem-preview {
+  position:
+    fixed;
+
+  top:
+    50%;
+
+  left:
+    50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  z-index:
+    100;
+
+  padding:
+    20px 38px;
+
+  border-radius:
+    15px;
+
+  border:
+    3px solid #7dad4d;
+
+  background:
+    rgba(15, 30, 12, 0.95);
+
+  color:
+    white;
+
+  font-size:
+    2rem;
+
+  letter-spacing:
+    2px;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.7),
+    0 0 25px rgba(110, 180, 70, 0.25);
+
+  pointer-events:
+    none;
+}
+
+
+/* =========================================
+   TELA DE VITÓRIA
+========================================= */
+
+#tela-vitoria {
+  width:
+    100%;
+
+  min-height:
+    100vh;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  padding:
+    30px;
+}
+
+
+/* PAINEL GENÉRICO */
+
+.painel {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(24, 30, 22, 0.95),
+      rgba(10, 15, 10, 0.95)
+    );
+
+  border:
+    3px solid #4a7c2f;
+
+  border-radius:
+    25px;
+
+  padding:
+    42px 55px;
+
+  box-shadow:
+    0 0 0 2px #233d17,
+    0 15px 40px rgba(0, 0, 0, 0.7);
+
+  backdrop-filter:
+    blur(8px);
+}
+
+
+/* PAINEL VITÓRIA */
+
+.painel-vitoria {
+  max-width:
+    600px;
+
+  width:
+    95%;
+}
+
+
+/* TROFÉU */
+
+.trofeu {
+  font-size:
+    4rem;
+
+  animation:
+    animacao-trofeu
+    0.8s ease;
+}
+
+
+@keyframes animacao-trofeu {
+
+  0% {
+    transform:
+      scale(0)
+      rotate(-20deg);
+  }
+
+  65% {
+    transform:
+      scale(1.2)
+      rotate(6deg);
+  }
+
+  100% {
+    transform:
+      scale(1)
+      rotate(0);
+  }
+
+}
+
+
+/* TÍTULO VITÓRIA */
+
+#tela-vitoria h2 {
+  margin:
+    5px 0 15px;
+
+  font-size:
+    2.3rem;
+}
+
+
+/* ESTRELAS */
+
+#estrelas-vitoria {
+  color:
+    #ffd54a;
+
+  font-size:
+    3.4rem;
+
+  letter-spacing:
+    8px;
+
+  text-shadow:
+    0 0 15px rgba(255, 210, 50, 0.5);
+}
+
+
+/* MENSAGEM */
+
+#mensagem-estrelas {
+  margin-top:
+    8px;
+
+  color:
+    #d5e7cb;
+
+  font-family:
+    Arial, sans-serif;
+
+  text-transform:
+    none;
+}
+
+
+/* RESULTADO */
+
+#resultado-final {
+  margin:
+    20px 0;
+
+  padding:
+    18px;
+
+  border-radius:
+    15px;
+
+  background:
+    rgba(0, 0, 0, 0.3);
+
+  font-family:
+    Arial, sans-serif;
+
+  font-weight:
+    bold;
+
+  line-height:
+    1.8;
+
+  text-transform:
+    none;
+}
+
+
+/* RECORDE DA VITÓRIA */
+
+#recorde-vitoria {
+  margin-bottom:
+    25px;
+
+  color:
+    #ffd54a;
+
+  font-size:
+    1.05rem;
+}
+
+
+/* =========================================
+   BOTÕES DA VITÓRIA
+========================================= */
+
+.botoes-vitoria {
+  display:
+    flex;
+
+  justify-content:
+    center;
+
+  gap:
+    12px;
+}
+
+
+#btn-jogar-novamente,
+#btn-menu-vitoria {
+  padding:
+    14px 24px;
+
+  border-radius:
+    12px;
+
+  color:
+    white;
+
+  font-weight:
+    bold;
+
+  cursor:
+    pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+
+#btn-jogar-novamente {
+  background:
+    #367c2c;
+
+  border:
+    2px solid #65a94d;
+}
+
+
+#btn-menu-vitoria {
+  background:
+    #353535;
+
+  border:
+    2px solid #666;
+}
+
+
+#btn-jogar-novamente:hover,
+#btn-menu-vitoria:hover {
+  transform:
+    translateY(-3px);
+
+  filter:
+    brightness(1.15);
+}
+
+
+/* =========================================
+   RESPONSIVO - TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  #menu {
+    padding:
+      25px;
+  }
+
+
+  .menu-container {
+    padding:
+      38px 30px;
+  }
+
+
+  #dificuldades {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .card-dificuldade {
+    min-height:
+      140px;
+  }
+
+
+  .menu-rodape {
+    flex-direction:
+      column;
+  }
+
+
+  #area-recorde {
+    text-align:
+      center;
+  }
+
+
+  #btn-jogar {
+    width:
+      100%;
+  }
+
+
+  #topo-jogo {
+    flex-direction:
+      column;
+  }
+
+
+  #informacoes-jogo {
+    justify-content:
+      center;
+
+    flex-wrap:
+      wrap;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVO - CELULAR
+========================================= */
+
+@media (max-width: 600px) {
+
+  #menu {
+    padding:
+      15px;
+  }
+
+
+  .menu-container {
+    width:
+      100%;
+
+    padding:
+      30px 18px;
+
+    border-radius:
+      20px;
+  }
+
+
+  .menu-topo h1 {
+    font-size:
+      2.5rem;
+  }
+
+
+  .menu-topo p {
+    font-size:
+      0.85rem;
+  }
+
+
+  .card-dificuldade {
+    min-height:
+      125px;
+
+    padding:
+      18px;
+  }
+
+
+  .dificuldade-icone {
+    font-size:
+      2rem;
+  }
+
+
+  #tela-jogo {
+    padding:
+      15px 8px;
+  }
+
+
+  .info-jogo {
+    min-width:
+      95px;
+
+    padding:
+      7px 10px;
+  }
+
+
+  .info-jogo strong {
+    font-size:
+      1.1rem;
+  }
+
+
+  .painel {
+    padding:
+      30px 20px;
+  }
+
+
+  .botoes-vitoria {
+    flex-direction:
+      column;
+  }
+
+
+  #btn-jogar-novamente,
+  #btn-menu-vitoria {
+    width:
+      100%;
+  }
+
+}
+
+/* ===== TELA INICIAL — SELVA / NATUREZA ===== */
+body {
+  background-image:
+    linear-gradient(115deg, rgba(1,13,5,.84), rgba(2,22,8,.72) 48%, rgba(0,10,4,.88)),
+    radial-gradient(ellipse at 50% 48%, rgba(23,105,35,.22), transparent 58%),
+    url("imagens/fundo.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+#tela-inicial {
+  position: relative; isolation: isolate; width: 100%; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  padding: 38px 20px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(20,115,36,.18), transparent 54%),
+              linear-gradient(180deg, rgba(0,10,3,.30), rgba(0,9,3,.64));
+}
+.selva-luz {
+  position: absolute; z-index: -1; width: 34vw; height: 34vw;
+  min-width: 240px; min-height: 240px; border-radius: 50%;
+  filter: blur(90px); pointer-events: none; opacity: .22;
+}
+.selva-luz-esquerda { left: -12%; top: 20%; background: #36c52e; }
+.selva-luz-direita { right: -12%; bottom: 5%; background: #087d38; }
+.inicio-conteudo {
+  position: relative; width: min(680px,94vw); display: flex; flex-direction: column;
+  align-items: center; padding: 24px 30px 20px; text-align: center;
+  animation: entrada-menu .8s ease both;
+}
+@keyframes entrada-menu {
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.inicio-marca {
+  margin-bottom: 12px; color: #b9f58c; font-family: Arial,sans-serif;
+  font-size: .72rem; font-weight: 800; letter-spacing: 5px;
+  text-shadow: 0 0 15px rgba(123,255,69,.35);
+}
+.inicio-titulo {
+  margin: 0; color: #f7fff2; font-size: clamp(3rem,8vw,6rem);
+  line-height: .98; font-weight: 1000; letter-spacing: -3px;
+  text-shadow: 0 5px 0 rgba(0,0,0,.4), 0 10px 32px rgba(0,0,0,.65);
+}
+.inicio-titulo span {
+  display: block; margin-top: 5px;
+  background: linear-gradient(180deg,#d7ff75 0%,#80e52e 48%,#24a83d 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 5px 0 rgba(5,52,13,.8)) drop-shadow(0 0 22px rgba(95,255,55,.30));
+}
+.inicio-subtitulo {
+  margin: 22px 0 30px; color: rgba(238,255,231,.82); font-family: Arial,sans-serif;
+  font-size: clamp(.9rem,2vw,1.12rem); letter-spacing: 1.5px; text-transform: none;
+}
+.inicio-botoes { width: min(390px,100%); display: flex; flex-direction: column; gap: 14px; }
+.botao-inicio {
+  position: relative; min-height: 66px; display: flex; align-items: center; justify-content: center;
+  gap: 18px; padding: 14px 25px; border: 1px solid rgba(137,232,94,.68);
+  border-radius: 17px; background: linear-gradient(110deg,rgba(9,67,27,.94),rgba(3,38,20,.94));
+  color: #f5fff1; font-size: 1rem; font-weight: 900; letter-spacing: 1.5px; cursor: pointer;
+  box-shadow: 0 5px 0 rgba(1,28,11,.95),0 10px 28px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.13);
+  transition: transform .18s ease,filter .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.botao-inicio:hover {
+  transform: translateY(-4px); filter: brightness(1.15); border-color: #baff79;
+  box-shadow: 0 8px 0 rgba(1,28,11,.95),0 14px 32px rgba(0,0,0,.42),0 0 24px rgba(91,235,54,.20);
+}
+.botao-inicio:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(1,28,11,.95); }
+.botao-inicio.botao-principal {
+  border-color: #d2ff79; background: linear-gradient(105deg,#b5f52f 0%,#48d52e 45%,#078b3c 100%);
+  color: #06230c; box-shadow: 0 5px 0 #075021,0 12px 30px rgba(49,214,42,.25),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.botao-inicio.botao-principal:hover {
+  box-shadow: 0 8px 0 #075021,0 16px 35px rgba(49,214,42,.34),0 0 28px rgba(128,255,62,.28);
+}
+.botao-icone { min-width: 25px; font-family: Arial,sans-serif; font-size: 1.35rem; line-height: 1; }
+.modal-inicial {
+  position: fixed; z-index: 500; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(0,8,2,.78); backdrop-filter: blur(9px);
+}
+.modal-conteudo {
+  position: relative; width: min(430px,94vw); padding: 38px 30px 30px;
+  border: 1px solid rgba(137,232,94,.62); border-radius: 23px;
+  background: linear-gradient(145deg,rgba(12,42,18,.98),rgba(3,19,9,.98));
+  box-shadow: 0 20px 70px rgba(0,0,0,.65),0 0 35px rgba(69,220,46,.14);
+}
+.modal-fechar {
+  position: absolute; top: 10px; right: 15px; border: 0; background: transparent;
+  color: #d9f8cf; font-size: 2rem; cursor: pointer;
+}
+.modal-icone { font-size: 2.5rem; margin-bottom: 10px; }
+.modal-conteudo h2 { margin: 0 0 10px; color: #b9f58c; font-size: 1.45rem; }
+.modal-conteudo p { color: #c8d9c1; font-family: Arial,sans-serif; font-size: .95rem; text-transform: none; }
+.botao-config {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 15px;
+  margin-top: 22px; padding: 15px 17px; border: 1px solid rgba(137,232,94,.5);
+  border-radius: 12px; background: rgba(47,112,38,.35); color: white; font-weight: 800; cursor: pointer;
+}
+.botao-config strong { color: #b9f58c; }
+.botao-config-centro { justify-content: center; }
+
+@media (max-width:600px) {
+  #tela-inicial { padding: 25px 15px; }
+  .inicio-conteudo { padding: 18px 8px; }
+  .inicio-titulo { letter-spacing: -1.5px; }
+  .inicio-subtitulo { margin: 18px 0 25px; }
+  .botao-inicio { min-height: 60px; }
+}
+
+
+/* TÍTULO DO PRÉ-MENU EM UMA ÚNICA LINHA */
+.inicio-conteudo {
+  width: min(900px, 94vw);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.inicio-titulo {
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(1.55rem, 6.1vw, 5rem);
+  line-height: 1.08;
+  letter-spacing: -2.8px;
+}
+
+.inicio-titulo span {
+  display: inline;
+  margin: 0 0 0 .12em;
+  background: linear-gradient(180deg,#d7ff75 0%,#80e52e 48%,#24a83d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 0 rgba(5,52,13,.8)) drop-shadow(0 0 22px rgba(95,255,55,.30));
+}
+
+.inicio-botoes {
+  width: min(390px, 100%);
+}
+
+@media (max-width: 600px) {
+  .inicio-conteudo {
+    width: min(900px, 94vw);
+  }
+  .inicio-titulo {
+    font-size: clamp(1.55rem, 6.5vw, 2.8rem);
+    letter-spacing: -1.5px;
+  }
+}
+
+
+/* ===== MENU DE DIFICULDADE — IDENTIDADE VISUAL DO PRÉ-MENU ===== */
+#menu {
+  position: relative;
+  padding: 32px 20px;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(20,115,36,.16), transparent 58%),
+    linear-gradient(180deg, rgba(0,10,3,.28), rgba(0,9,3,.62));
+}
+
+.menu-container {
+  width: min(940px, 94vw);
+  padding: 38px 48px 32px;
+  border: 1px solid rgba(137,232,94,.58);
+  border-radius: 27px;
+  background: linear-gradient(145deg, rgba(12,35,17,.84), rgba(3,18,9,.88));
+  box-shadow: 0 18px 60px rgba(0,0,0,.48), 0 0 28px rgba(69,220,46,.09), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(12px);
+}
+
+.menu-container::before {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #8fce55, transparent);
+  box-shadow: 0 0 18px rgba(140,210,80,.55);
+}
+
+.menu-topo {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.menu-tag {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #f7fff2;
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
+  font-weight: 1000;
+  line-height: 1.05;
+  letter-spacing: 2px;
+  text-shadow: 0 5px 0 rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.42);
+}
+
+.menu-topo p {
+  margin: 16px 0 0;
+  color: rgba(238,255,231,.82);
+  font-family: Arial, sans-serif;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  letter-spacing: .4px;
+  text-transform: none;
+}
+
+.card-dificuldade {
+  min-height: 205px;
+  border: 1px solid rgba(137,232,94,.48);
+  border-radius: 17px;
+  background: linear-gradient(110deg, rgba(9,67,27,.62), rgba(3,38,20,.78));
+  box-shadow: 0 5px 0 rgba(1,28,11,.72), 0 10px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.10);
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.card-dificuldade:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.12);
+  border-color: #baff79;
+  box-shadow: 0 8px 0 rgba(1,28,11,.75), 0 14px 30px rgba(0,0,0,.34), 0 0 22px rgba(91,235,54,.16);
+}
+
+.card-dificuldade.selecionado {
+  transform: translateY(-4px);
+  border: 2px solid #c9ff75;
+  background: linear-gradient(105deg, rgba(112,184,38,.92), rgba(19,133,54,.88));
+  box-shadow: 0 6px 0 #075021, 0 12px 30px rgba(49,214,42,.20), 0 0 25px rgba(128,255,62,.22), inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+.menu-rodape {
+  border-top: 1px solid rgba(137,232,94,.20);
+}
+
+#area-recorde > span {
+  color: #b9f58c;
+}
+
+#btn-jogar {
+  border: 1px solid #c9ff75;
+  border-radius: 13px;
+  background: linear-gradient(105deg, #8bdc36 0%, #36bd35 48%, #087d39 100%);
+  color: #06230c;
+  box-shadow: 0 5px 0 #075021, 0 10px 25px rgba(49,214,42,.20), inset 0 1px 0 rgba(255,255,255,.38);
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+
+#btn-jogar:not(:disabled):hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+  box-shadow: 0 8px 0 #075021, 0 14px 30px rgba(49,214,42,.28);
+}
+
+#btn-jogar:disabled {
+  filter: saturate(.55) brightness(.75);
+}
+
+@media (max-width: 700px) {
+  #menu { padding: 22px 14px; }
+  .menu-container { padding: 28px 20px 24px; }
+  .menu-tag { font-size: clamp(1.65rem, 7vw, 2.5rem); letter-spacing: 1px; }
+  .menu-topo { margin-bottom: 24px; }
+  .card-dificuldade { min-height: 170px; padding: 20px 12px; }
+  .menu-rodape { gap: 16px; }
+}
+
+@media (max-width: 520px) {
+  #dificuldades { grid-template-columns: 1fr; gap: 12px; }
+  .card-dificuldade { min-height: 145px; }
+  .menu-rodape { flex-direction: column; align-items: stretch; }
+  #area-recorde { text-align: center; }
+  #btn-jogar { width: 100%; }
+}
+
+
+/* AÇÕES DO MENU DE DIFICULDADE */
+.menu-acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#btn-voltar-inicio {
+  min-width: 142px;
+  padding: 14px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(137, 232, 94, .58);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(8, 52, 24, .78), rgba(3, 29, 14, .88));
+  color: #e8f5e2;
+  font-size: .95rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+#btn-voltar-inicio:hover {
+  transform: translateY(-2px);
+  border-color: #baff79;
+  background: linear-gradient(145deg, rgba(17, 82, 34, .9), rgba(4, 43, 19, .95));
+  box-shadow: 0 0 18px rgba(91,235,54,.13), inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+#btn-voltar-inicio:active {
+  transform: translateY(1px);
+}
+
+.seta-voltar {
+  font-family: Arial, sans-serif;
+  font-size: 1.6rem;
+  line-height: .7;
+}
+
+@media (max-width: 520px) {
+  .menu-acoes { width: 100%; flex-direction: column-reverse; }
+  #btn-voltar-inicio, #btn-jogar { width: 100%; }
+}
+
+
+/* RODAPE EM TRES COLUNAS: VOLTAR | RECORDE | JOGAR */
+.menu-rodape {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "voltar recorde jogar";
+  align-items: center;
+  column-gap: 18px;
+}
+
+.menu-acoes {
+  display: contents;
+}
+
+#btn-voltar-inicio {
+  grid-area: voltar;
+  justify-self: start;
+  align-self: center;
+}
+
+#area-recorde {
+  grid-area: recorde;
+  justify-self: center;
+  text-align: center;
+  flex: initial;
+  width: 100%;
+}
+
+#btn-jogar {
+  grid-area: jogar;
+  justify-self: end;
+}
+
+@media (max-width: 700px) {
+  .menu-rodape {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "voltar jogar" "recorde recorde";
+    row-gap: 18px;
+  }
+  #area-recorde { justify-self: center; text-align: center; }
+}
+
+@media (max-width: 520px) {
+  .menu-rodape {
+    grid-template-columns: 1fr;
+    grid-template-areas: "voltar" "recorde" "jogar";
+    justify-items: stretch;
+  }
+  #btn-voltar-inicio, #btn-jogar { width: 100%; justify-self: stretch; }
+}
+
+
+/* =========================================
+   AJUSTES DA TELA DE VITÓRIA - PAINEL HORIZONTAL
+========================================= */
+.painel-vitoria {
+  width: min(1050px, 96%);
+  max-width: 1050px;
+  padding: 34px 56px;
+  text-align: center;
+}
+
+#resultado-final {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 7vw, 90px);
+  min-height: 82px;
+  margin: 20px 0;
+  padding: 16px 28px;
+  border: 1px solid rgba(120, 190, 75, 0.38);
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.24);
+  line-height: 1.35;
+}
+
+.estatistica-vitoria {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  color: #eaf4e5;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+.estatistica-vitoria strong {
+  color: #ffffff;
+  font-size: 1.65rem;
+}
+
+.separador-estatisticas {
+  width: 2px;
+  height: 48px;
+  background: rgba(120, 190, 75, 0.7);
+}
+
+#recorde-vitoria {
+  margin: 18px 0 22px;
+}
+
+@media (max-width: 650px) {
+  .painel-vitoria {
+    width: 100%;
+    padding: 28px 20px;
+  }
+
+  #resultado-final {
+    gap: 16px;
+    padding: 14px 10px;
+  }
+
+  .estatistica-vitoria {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.95rem;
+  }
+
+  .estatistica-vitoria strong {
+    font-size: 1.25rem;
+  }
+
+  .separador-estatisticas {
+    height: 42px;
+  }
+}
+
+
+/* CONFIGURAÇÕES EXPANDIDAS */
+.modal-conteudo { width: min(520px, 94vw); }
+.modal-conteudo .botao-config { margin-top: 12px; min-height: 62px; }
+.config-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; }
+.config-texto b { font-size: .88rem; letter-spacing: .4px; }
+.config-texto small { color: rgba(230,245,224,.72); font-family: Arial, sans-serif; font-size: .76rem; font-weight: 400; text-transform: none; }
+.botao-config strong { white-space: nowrap; font-size: .78rem; }
+.botao-config[aria-pressed="true"] { border-color: rgba(157,245,94,.9); background: linear-gradient(100deg, rgba(51,130,34,.52), rgba(12,76,31,.5)); }
+.config-opcao-desativada { display: none !important; }
+@media (max-width: 480px) {
+  .modal-conteudo { padding: 34px 18px 22px; }
+  .modal-conteudo .botao-config { padding: 12px; gap: 8px; }
+  .config-texto b { font-size: .76rem; }
+  .config-texto small { font-size: .68rem; }
+  .botao-config strong { font-size: .68rem; }
+}
+
+/* CONFIRMAÇÃO DE SAÍDA */
+.modal-sair-conteudo { text-align: center; }
+.acoes-sair { display: flex; gap: 12px; margin-top: 20px; }
+.acoes-sair .botao-config { flex: 1; margin-top: 0; min-height: 54px; }
+.botao-sair-confirmar { border-color: rgba(157,245,94,.9); background: linear-gradient(105deg,#a9ed35,#159447); color: #06230c; }
+@media (max-width: 480px) { .acoes-sair { flex-direction: column; } }

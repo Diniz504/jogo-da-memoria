@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Jogo da Memória</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+</head>
+
+<body>
+
+  <!-- =========================
+       MENU PRINCIPAL
+  ========================== -->
+
+  
+  <!-- TELA INICIAL / PRÉ-MENU -->
+  <section id="tela-inicial">
+    <div class="selva-luz selva-luz-esquerda"></div>
+    <div class="selva-luz selva-luz-direita"></div>
+    <div class="inicio-conteudo">
+      <h1 class="inicio-titulo">JOGO DA <span>MEMÓRIA</span></h1>
+      <p class="inicio-subtitulo">Encontre os pares e teste sua memória!</p>
+      <div class="inicio-botoes">
+        <button id="btn-iniciar-menu" class="botao-inicio botao-principal"><span class="botao-icone">▶</span><span>JOGAR</span></button>
+        <button id="btn-configuracoes" class="botao-inicio"><span class="botao-icone">⚙</span><span>CONFIGURAÇÕES</span></button>
+        <button id="btn-sair-jogo" class="botao-inicio"><span class="botao-icone">↪</span><span>SAIR DO JOGO</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div id="modal-configuracoes" class="modal-inicial escondido" role="dialog" aria-modal="true" aria-labelledby="titulo-config">
+    <div class="modal-conteudo">
+      <button id="fechar-configuracoes" class="modal-fechar" aria-label="Fechar">×</button>
+      <div class="modal-icone">⚙</div>
+      <h2 id="titulo-config">CONFIGURAÇÕES</h2>
+      <p>Personalize sua experiência de jogo.</p>
+      <button id="btn-som" class="botao-config" type="button" aria-pressed="true">
+        <span class="config-texto"><b>EFEITOS SONOROS</b><small>Sons de cliques, acertos e erros</small></span>
+        <strong id="estado-som">LIGADOS</strong>
+      </button>
+      <button id="btn-cronometro" class="botao-config" type="button" aria-pressed="true">
+        <span class="config-texto"><b>CRONÔMETRO</b><small>Exibir o tempo durante a partida</small></span>
+        <strong id="estado-cronometro">LIGADO</strong>
+      </button>
+      <button id="btn-tela-cheia" class="botao-config" type="button" aria-pressed="false">
+        <span class="config-texto"><b>TELA CHEIA</b><small>Jogar em modo imersivo</small></span>
+        <strong id="estado-tela-cheia">DESLIGADA</strong>
+      </button>
+      <button id="btn-restaurar-config" class="botao-config botao-config-centro" type="button">
+        <span>↻ &nbsp; RESTAURAR PADRÃO</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="modal-sair" class="modal-inicial escondido" role="dialog" aria-modal="true" aria-labelledby="titulo-sair">
+    <div class="modal-conteudo modal-sair-conteudo">
+      <button id="fechar-sair" class="modal-fechar" aria-label="Cancelar">×</button>
+      <h2 id="titulo-sair">SAIR DO JOGO?</h2>
+      <p id="mensagem-sair">Tem certeza de que deseja sair? O jogo tentará fechar esta aba.</p>
+      <div class="acoes-sair">
+        <button id="cancelar-sair" class="botao-config botao-config-centro" type="button">CANCELAR</button>
+        <button id="confirmar-sair" class="botao-config botao-config-centro botao-sair-confirmar" type="button">SAIR DO JOGO</button>
+      </div>
+    </div>
+  </div>
+
+<div id="menu" class="escondido">
+
+    <div class="menu-container">
+
+      <div class="menu-topo">
+
+        <span class="menu-tag">
+          ESCOLHA SEU DESAFIO
+
+          
+        </span>
+
+        <p>
+          Escolha a dificuldade para começar sua aventura.
+        </p>
+
+      </div>
+
+
+      <!-- DIFICULDADES -->
+
+      <div id="dificuldades">
+
+        <!-- FÁCIL -->
+
+        <button
+          class="card-dificuldade"
+          data-pares="4"
+          data-nivel="facil"
+        >
+
+          <span class="dificuldade-icone">
+            
+          </span>
+
+          <span class="dificuldade-nome">
+            FÁCIL
+          </span>
+
+          <span class="dificuldade-estrelas">
+            ★☆☆
+          </span>
+
+          <span class="dificuldade-info">
+            8 CARTAS
+          </span>
+
+          <span class="dificuldade-pares">
+            4 PARES
+          </span>
+
+        </button>
+
+
+        <!-- MÉDIO -->
+
+        <button
+          class="card-dificuldade"
+          data-pares="8"
+          data-nivel="medio"
+        >
+
+          <span class="dificuldade-icone">
+            
+          </span>
+
+          <span class="dificuldade-nome">
+            MÉDIO
+          </span>
+
+          <span class="dificuldade-estrelas">
+            ★★☆
+          </span>
+
+          <span class="dificuldade-info">
+            16 CARTAS
+          </span>
+
+          <span class="dificuldade-pares">
+            8 PARES
+          </span>
+
+        </button>
+
+
+        <!-- DIFÍCIL -->
+
+        <button
+          class="card-dificuldade"
+          data-pares="12"
+          data-nivel="dificil"
+        >
+
+          <span class="dificuldade-icone">
+            
+          </span>
+
+          <span class="dificuldade-nome">
+            DIFÍCIL
+          </span>
+
+          <span class="dificuldade-estrelas">
+            ★★★
+          </span>
+
+          <span class="dificuldade-info">
+            24 CARTAS
+          </span>
+
+          <span class="dificuldade-pares">
+            12 PARES
+          </span>
+
+        </button>
+
+      </div>
+
+
+      <!-- RODAPÉ DO MENU -->
+
+      <div class="menu-rodape">
+
+        <div id="area-recorde">
+
+          <span>
+             MELHOR RESULTADO
+          </span>
+
+          <strong id="recorde-menu">
+            Escolha uma dificuldade
+          </strong>
+
+        </div>
+
+
+        <div class="menu-acoes">
+          <button id="btn-voltar-inicio" type="button" aria-label="Voltar ao pré-menu">
+            <span class="seta-voltar">‹</span>
+            <span>VOLTAR</span>
+          </button>
+
+          <button
+            id="btn-jogar"
+            disabled
+          >
+
+            <span>
+              JOGAR
+            </span>
+
+            <span class="seta-jogar">
+              ›
+            </span>
+
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       TELA DO JOGO
+  ========================== -->
+
+  <div
+    id="tela-jogo"
+    class="escondido"
+  >
+
+    <div id="topo-jogo">
+
+      <button id="btn-voltar-menu">
+        ← MENU
+      </button>
+
+
+      <div id="informacoes-jogo">
+
+        <div class="info-jogo">
+
+          <span>
+            JOGADAS
+          </span>
+
+          <strong id="status">
+            0
+          </strong>
+
+        </div>
+
+
+        <div class="info-jogo" id="info-tempo-jogo">
+
+          <span>
+            TEMPO
+          </span>
+
+          <strong id="cronometro">
+            00:00
+          </strong>
+
+        </div>
+
+
+        <div class="info-jogo">
+
+          <span>
+            PARES
+          </span>
+
+          <strong id="pares-status">
+            0 / 0
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div
+      id="mensagem-preview"
+      class="escondido"
+    >
+      MEMORIZE!
+    </div>
+
+
+    <div id="tabuleiro"></div>
+
+  </div>
+
+
+  <!-- =========================
+       TELA DE VITÓRIA
+  ========================== -->
+
+  <div
+    id="tela-vitoria"
+    class="escondido"
+  >
+
+    <div class="painel painel-vitoria">
+
+      <div class="trofeu">
+        
+      </div>
+
+
+      <h2>
+        VOCÊ VENCEU!
+      </h2>
+
+
+      <div id="estrelas-vitoria">
+        ☆☆☆
+      </div>
+
+
+      <p id="mensagem-estrelas"></p>
+
+
+      <div id="resultado-final"></div>
+
+
+      <div id="recorde-vitoria"></div>
+
+
+      <div class="botoes-vitoria">
+
+        <button id="btn-jogar-novamente">
+          JOGAR NOVAMENTE
+        </button>
+
+
+        <button id="btn-menu-vitoria">
+          MENU
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
